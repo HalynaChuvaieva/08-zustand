@@ -2,7 +2,6 @@
 import css from "./CreateNote.module.css";
 import NoteForm from "@/components/NoteForm/NoteForm";
 import { Metadata } from "next";
-import { useRouter } from "next/router";
 
 export const metadata: Metadata = {
   title: "Create note",
@@ -23,14 +22,11 @@ export const metadata: Metadata = {
 };
 
 export default function CreateNote() {
-  const router = useRouter();
-  const handleCancel = () => router.push("/notes/filter/all");
-
   return (
     <main className={css.main}>
       <div className={css.container}>
         <h1 className={css.title}>Create note</h1>
-        <NoteForm onClose={handleCancel}></NoteForm>
+        <NoteForm />
       </div>
     </main>
   );

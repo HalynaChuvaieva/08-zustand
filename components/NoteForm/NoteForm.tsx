@@ -1,20 +1,22 @@
+"use client";
+
 import css from "./NoteForm.module.css";
 import type { NewNoteContent } from "../../types/note";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createNote } from "@/lib/api";
+import { useRouter } from "next/navigation";
 
-interface NoteFormProps {
-  onClose: () => void;
-}
+export default function NoteForm() {
+  const router = useRouter();
+  const handleCancel = () => router.push("/notes/filter/all");
 
-export default function NoteForm({ onClose }: NoteFormProps) {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
     mutationFn: createNote,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["notes"] });
-      onClose();
+      router.push("/notes/filter/all");
     },
   });
   const handleSubmit = (formData: FormData) => {
@@ -49,7 +51,11 @@ export default function NoteForm({ onClose }: NoteFormProps) {
       </div>
 
       <div className={css.actions}>
-        <button onClick={onClose} type="button" className={css.cancelButton}>
+        <button
+          onClick={handleCancel}
+          type="button"
+          className={css.cancelButton}
+        >
           Cancel
         </button>
         <button type="submit" className={css.submitButton} disabled={false}>
