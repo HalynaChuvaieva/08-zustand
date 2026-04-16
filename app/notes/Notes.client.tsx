@@ -47,7 +47,7 @@ export default function NotesListClient() {
             onPageChange={setPage}
           />
         )}
-        <Link href="app/notes/action/create" className={css.button}>
+        <Link href="/notes/action/create" className={css.button}>
           Create note +
         </Link>
       </header>
